@@ -83,12 +83,10 @@ To watch for future changes without an initial processing run, use `npx gulp wat
 | PNG (`.png`, `.PNG`) | Yes | Yes |
 | JPEG (`.jpg`, `.JPG`, `.jpeg`, `.JPEG`) | Yes | Yes |
 | GIF (`.gif`, `.GIF`) | Yes | No |
-| SVG (`.svg`, `.SVG`) | Configured, but see the compatibility note below | No |
+| SVG (`.svg`, `.SVG`) | Yes | No |
 | AVIF, JFIF, TIFF, existing WebP, and other extensions | No | No |
 
 The current file patterns only match the lowercase and uppercase extensions listed above. AVIF files are not processed, even though an AVIF sample is included in the repository. GIF files match the WebP task's input pattern, but the WebP plugin does not convert them.
-
-**SVG compatibility:** the optimization task includes older SVGO plugin names (`cleanupIDs` and `removeViewBox`). These settings may be incompatible with the installed SVGO version and cause SVG processing to fail. If that happens, move SVG files out of `src/` to process your raster images, or update the SVGO configuration before processing SVGs.
 
 ## Adjust image quality
 
