@@ -8,9 +8,9 @@ gulp.task("optimize", () => {
     .src("src/*.{png,PNG,jpg,JPG,jpeg,JPEG,gif,GIF,svg,SVG}", { encoding: false })
     .pipe(
       imagemin([
-        gifsicle({ interlaced: true, optimizationLevel: 3 }),
+        gifsicle({ interlaced: true, optimizationLevel: 1 }),
         mozjpeg({ quality: 75, progressive: true }),
-        pngquant({ quality: [0.6, 0.8] }),
+        pngquant({ quality: [0.55, 0.6] }),
         optipng({ optimizationLevel: 5 }),
         svgo({
           plugins: [

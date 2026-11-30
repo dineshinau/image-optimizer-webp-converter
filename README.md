@@ -90,16 +90,28 @@ The current file patterns only match the lowercase and uppercase extensions list
 
 ## Adjust image quality
 
-Edit `gulpfile.js` to change the compression settings:
+Edit the encoder for the output format you want to change. Lowering `quality` usually produces a smaller file at the cost of some detail. Raising `optimizationLevel` spends more time looking for a smaller file while preserving the pixels supplied to that encoder. Both settings preserve image dimensions.
 
-| Setting | Default | Purpose |
+### Original-format files
+
+The four settings are together in the [optimize task](./gulpfile.js#L11-L14).
+
+| Format and encoder | Current setting | How to tune it |
 | --- | --- | --- |
-| `webp({ quality: 75 })` | `75` | Quality of generated WebP images |
-| `mozjpeg({ quality: 75, progressive: true })` | `75`, progressive enabled | JPEG compression and progressive loading |
-| `pngquant({ quality: [0.6, 0.8] })` | `0.6–0.8` | PNG quality range |
-| `optipng({ optimizationLevel: 5 })` | `5` | Additional PNG optimization effort |
+| GIF · `gifsicle` | `optimizationLevel: 1` | Use `1` for the fastest build, `2` for a middle ground, or `3` for the strongest compression effort. |
+| JPEG · `mozjpeg` | `quality: 75` | On a scale of `0–100`, try `65` for a smaller photo or `85` to retain more detail. |
+| PNG · `pngquant` | `quality: [0.55, 0.6]` | The first value is the minimum acceptable quality and the second is the target. Both range from `0` to `1`. Try `[0.4, 0.5]` for smaller files or `[0.8, 0.95]` to preserve smoother gradients. |
+| PNG · `optipng` | `optimizationLevel: 5` | This lossless pass runs after `pngquant`. Levels range from `0` to `7`. Try `2` for faster builds or `7` for maximum effort. The extra size savings can be small. |
 
-For example, change `webp({ quality: 75 })` to `webp({ quality: 85 })` for higher WebP quality, usually at the cost of larger files. Restart the command after editing `gulpfile.js`. The current configuration does not resize images.
+**For lossless PNGs**, remove the `pngquant(...),` line and keep `optipng(...),`. This preserves exact pixel colors in screenshots, logos, and diagrams.
+
+The GIF option `interlaced: true` and the JPEG option `progressive: true` let an image appear in stages as it loads. You can leave both enabled when tuning compression.
+
+### WebP files
+
+WebP has its own `webp({ quality: 75 })` setting in the [WebP task](./gulpfile.js#L31). Try `65` for smaller WebP files or `85` for higher visual quality. This task reads directly from `src/`, so changing JPEG or PNG quality affects only the original-format outputs.
+
+After saving `gulpfile.js`, run `npx gulp optimize` for original-format files or `npx gulp optimize:webp` for WebP files. If watch mode is running, press **Ctrl+C** and restart `npm start` to apply the new settings.
 
 ## Output and troubleshooting
 
