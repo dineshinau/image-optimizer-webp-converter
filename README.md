@@ -37,7 +37,7 @@ Run all commands below from this project directory. Gulp is installed locally wi
    ```
 
 3. Open `dist/` to find the optimized originals and WebP versions. Wait for image processing to finish before using the output.
-4. Keep the command running while you work. It watches `src/` and reruns processing when matching files change. Press **Ctrl+C** to stop it.
+4. Keep the command running while you work. It watches `src/` from startup and processes supported images as you add, edit, or rename them. Press **Ctrl+C** to stop it.
 
 For example, adding `product.jpg` and `banner.png` produces:
 
@@ -94,7 +94,7 @@ Edit the encoder for the output format you want to change. Lowering `quality` us
 
 ### Original-format files
 
-The four settings are together in the [optimize task](./gulpfile.js#L11-L14).
+The encoder settings are together in the [optimize task](./gulpfile.js#L28).
 
 | Format and encoder | Current setting | How to tune it |
 | --- | --- | --- |
@@ -109,7 +109,7 @@ The GIF option `interlaced: true` and the JPEG option `progressive: true` let an
 
 ### WebP files
 
-WebP has its own `webp({ quality: 75 })` setting in the [WebP task](./gulpfile.js#L31). Try `65` for smaller WebP files or `85` for higher visual quality. This task reads directly from `src/`, so changing JPEG or PNG quality affects only the original-format outputs.
+WebP has its own `webp({ quality: 75 })` setting in the [WebP task](./gulpfile.js#L49). Try `65` for smaller WebP files or `85` for higher visual quality. This task reads directly from `src/`, so changing JPEG or PNG quality affects only the original-format outputs.
 
 After saving `gulpfile.js`, run `npx gulp optimize` for original-format files or `npx gulp optimize:webp` for WebP files. If watch mode is running, press **Ctrl+C** and restart `npm start` to apply the new settings.
 
